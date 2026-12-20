@@ -195,7 +195,7 @@ With an API key, each client needs two things: the server's address and the agen
 
 - **Keys, or sign-in on Mirabase Cloud.** A self-hosted engine accepts API keys only: a client that can send an `Authorization` header connects, and a connector that offers only OAuth sign-in (it takes a URL and no request header), such as ChatGPT's, cannot. Mirabase Cloud also supports OAuth sign-in: such a connector signs in, and you approve it in the Mirabase console ([Sign in on Mirabase Cloud](#sign-in-on-mirabase-cloud), [Hosted chat apps](#hosted-chat-apps)).
 - **Tool names.** The commands here use `/mcp` with an API key, whose tools are named `mira.*`: the names this page, the plugin's skills and its Codex section use. A client that [signs in](#sign-in-on-mirabase-cloud) at `/mcp` gets the lean set instead; it needs `/mcp/full` for the `mira.*` tools. `/mcp/lean` is a separate set of six tools with other names (`mira_search`, `mira_save`, …; see [Toolsets](#toolsets)); use it only with instructions written for those names.
-- **More clients.** [integrations/mcp](../integrations/mcp/) has a config file for each of Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop, DeepSeek Harness (since 0.11.5) and Gemini CLI, and an [installer](#all-clients-on-this-machine) that writes them.
+- **More clients.** [integrations/mcp](../integrations/mcp/) has a config file for each of Claude Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness (since 0.11.5), and an [installer](#all-clients-on-this-machine) that writes them; and a copy-paste config for Gemini CLI.
 
 ### Claude Code
 
@@ -331,8 +331,7 @@ project only); merge this entry into that file, keeping your other settings and 
 
 `httpUrl` is Gemini CLI's field for a streamable HTTP server, and it expands `$AGENT_KEY` in the header, so the
 file names the variable and never holds the key. Restart Gemini CLI and run `/mcp` inside it to check the
-connection: it lists the Mirabase tools when the server is connected. On Mirabase Cloud, Gemini CLI can also sign
-in with OAuth, so the address alone (`https://api.mirabase.io/mcp`, no header) is enough; see
+connection: it lists the Mirabase tools when the server is connected. Gemini CLI connects MCP servers only in trusted folders, and reads the project `.gemini/settings.json` only there. On Mirabase Cloud, Gemini CLI can also sign in with OAuth: use the address `https://api.mirabase.io/mcp` with `"oauth": { "enabled": true }` and no header, or run `/mcp auth mirabase` inside Gemini CLI and approve in the Mirabase console. A client that signs in at `/mcp` gets the lean tool set; the `mira.*` tools need `https://api.mirabase.io/mcp/full`. See
 [Sign in on Mirabase Cloud](#sign-in-on-mirabase-cloud) and the
 [Gemini CLI guide](../integrations/mcp/hosts/gemini-cli/).
 
