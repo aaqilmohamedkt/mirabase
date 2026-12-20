@@ -1,7 +1,9 @@
 # Mirabase in Gemini CLI
 
 Merge [`settings.json`](settings.json) into Gemini CLI's `settings.json`: `~/.gemini/settings.json` for every
-project, or `.gemini/settings.json` in a repository for that project only. Keep your other settings and servers
+project, or `.gemini/settings.json` in a repository for that project only. Gemini CLI connects MCP servers only
+in trusted folders, and reads the project `.gemini/settings.json` only there, so trust the folder first if you
+use the project-scope file. Keep your other settings and servers
 when you merge. Get a key for the agent (Mirabase Cloud: in the console; a self-hosted server: as in
 [docs/mcp.md](../../../../docs/mcp.md#give-the-agent-its-own-key)) and export it as `AGENT_KEY` in the shell that
 starts Gemini CLI; Gemini CLI expands `$AGENT_KEY` in the header, so no key is written to a file. Restart Gemini
@@ -19,14 +21,17 @@ address alone is enough, with no header and no key:
 {
   "mcpServers": {
     "mirabase": {
-      "httpUrl": "https://api.mirabase.io/mcp"
+      "httpUrl": "https://api.mirabase.io/mcp",
+      "oauth": { "enabled": true }
     }
   }
 }
 ```
 
-Gemini CLI starts the sign-in and you approve it in the Mirabase console, choosing the Spaces and permissions
-for the connection; see
+With `"oauth": { "enabled": true }` Gemini CLI starts the sign-in by itself; without it, run `/mcp auth mirabase`
+inside Gemini CLI. Either way you approve the connection in the Mirabase console, choosing the Spaces and
+permissions for it. A client that signs in at `/mcp` gets the lean tool set; for every tool (`mira.*`) sign in at
+`https://api.mirabase.io/mcp/full` instead. See
 [Sign in on Mirabase Cloud](../../../../docs/mcp.md#sign-in-on-mirabase-cloud).
 
 **Self-hosted server.** The files here point at Mirabase Cloud. For your own server, replace
@@ -38,4 +43,5 @@ Never commit a config with the key itself in it, only with the variable name, as
 committed or shared anyway, revoke it ([A key leaked](../../../../docs/troubleshooting.md#a-key-leaked)).
 
 Format: `mcpServers.<name>` with `httpUrl` for a streamable HTTP server and `headers`; `$VAR` and `${VAR}` are
-expanded in the header values (Gemini CLI MCP server documentation, read 2026-12-18).
+expanded in the header values (Gemini CLI `docs/reference/configuration.md` for the `$VAR` rule and
+`docs/tools/mcp-server.md` for the entry format, read 2026-12-18).
