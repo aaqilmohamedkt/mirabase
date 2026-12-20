@@ -331,7 +331,7 @@ project only); merge this entry into that file, keeping your other settings and 
 
 `httpUrl` is Gemini CLI's field for a streamable HTTP server, and it expands `$AGENT_KEY` in the header, so the
 file names the variable and never holds the key. Restart Gemini CLI and run `/mcp` inside it to check the
-connection: it lists the Mirabase tools when the server is connected. Gemini CLI connects MCP servers only in trusted folders, and reads the project `.gemini/settings.json` only there. On Mirabase Cloud, Gemini CLI can also sign in with OAuth: use the address `https://api.mirabase.io/mcp` with `"oauth": { "enabled": true }` and no header, or run `/mcp auth mirabase` inside Gemini CLI and approve in the Mirabase console. A client that signs in at `/mcp` gets the lean tool set; the `mira.*` tools need `https://api.mirabase.io/mcp/full`. See
+connection: it lists the Mirabase tools when the server is connected. Gemini CLI connects MCP servers, from either file, only in a trusted folder (it asks the first time you start it in a folder), and reads the project `.gemini/settings.json` only there. On Mirabase Cloud, Gemini CLI can also sign in with OAuth: use the address `https://api.mirabase.io/mcp` with `"oauth": { "enabled": true }` and no header, or run `/mcp auth mirabase` inside Gemini CLI and approve in the Mirabase console. A client that signs in at `/mcp` gets the lean tool set; the `mira.*` tools need `https://api.mirabase.io/mcp/full`. See
 [Sign in on Mirabase Cloud](#sign-in-on-mirabase-cloud) and the
 [Gemini CLI guide](../integrations/mcp/hosts/gemini-cli/).
 

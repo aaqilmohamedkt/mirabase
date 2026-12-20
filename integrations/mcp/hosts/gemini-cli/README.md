@@ -1,10 +1,8 @@
 # Mirabase in Gemini CLI
 
 Merge [`settings.json`](settings.json) into Gemini CLI's `settings.json`: `~/.gemini/settings.json` for every
-project, or `.gemini/settings.json` in a repository for that project only. Gemini CLI connects MCP servers only
-in trusted folders, and reads the project `.gemini/settings.json` only there, so trust the folder first if you
-use the project-scope file. Keep your other settings and servers
-when you merge. Get a key for the agent (Mirabase Cloud: in the console; a self-hosted server: as in
+project, or `.gemini/settings.json` in a repository for that project only. Gemini CLI connects MCP servers, from either file, only in a trusted folder (it asks the first time you start it
+in a folder), and reads the project `.gemini/settings.json` only there. Keep your other settings and servers when you merge. Get a key for the agent (Mirabase Cloud: in the console; a self-hosted server: as in
 [docs/mcp.md](../../../../docs/mcp.md#give-the-agent-its-own-key)) and export it as `AGENT_KEY` in the shell that
 starts Gemini CLI; Gemini CLI expands `$AGENT_KEY` in the header, so no key is written to a file. Restart Gemini
 CLI, then run `/mcp` inside it to check the connection: it lists the Mirabase tools when the server is connected.
