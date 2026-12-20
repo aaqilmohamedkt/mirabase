@@ -2,7 +2,7 @@
 
 Connects agent hosts to the Mirabase MCP server: an interactive installer that edits the hosts' own config files and
 lets each host sign in with OAuth or use an API key, plus one-click install links and copy-paste configs for Claude
-Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop and DeepSeek Harness (`dsh`). No link or snippet contains a key: each names an environment variable that holds the agent's key (VS Code asks once and
+Code, Codex, Cursor, Windsurf, VS Code, Claude Desktop, DeepSeek Harness (`dsh`) and Gemini CLI. No link or snippet contains a key: each names an environment variable that holds the agent's key (VS Code asks once and
 keeps it as a secret; Claude Desktop takes a placeholder you replace), so they can be published as they are. The
 files under `hosts/` and the documentation name it `AGENT_KEY`, so that a shell where the root key is loaded as
 `MIRABASE_API_KEY` does not hand that key to an agent. The installer and the functions below default to
