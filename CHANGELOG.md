@@ -156,6 +156,8 @@ Template for each release. Keep the headings in this order and leave out the emp
 
 ### Fixed
 
+- LlamaIndex and CrewAI tools: a call with an unknown argument (for example `folder` instead of `path`) now fails
+  with an error naming the argument and sends no request, instead of silently ignoring it (#441).
 - The link to the API page in the README of `@mirabase/sdk` and of `mirabase` on PyPI was relative to this repository and
   led nowhere from the registry pages.
 - The README of `@mirabase/cli` describes the console that `mirabase web` opens, and says that `sync` pushes to a branch.
